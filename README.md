@@ -146,23 +146,28 @@ The following placeholders can be replaced with screenshots of the completed app
 
 ### 6.2 Meal List Screen
 
-[PUT PHOTO HERE]
+[<img width="500" height="1000" alt="meallistpage" src="https://github.com/user-attachments/assets/dc240d17-40b7-41cf-9bd8-a0ffae22ccb6" />
+]
 
 ### 6.3 Meal Detail Screen
 
-[PUT PHOTO HERE]
+[<img width="500" height="1000" alt="recipepage" src="https://github.com/user-attachments/assets/b4bb8e69-e1ee-461f-9acd-8ee0010239d2" />
+]
 
 ### 6.4 Search Screen
 
-[PUT PHOTO HERE]
+[<img width="500" height="1000" alt="searchpage" src="https://github.com/user-attachments/assets/490c6393-0e8f-47a7-93f8-50227a1a51c2" />
+]
 
 ### 6.5 Favorites Screen
 
-[PUT PHOTO HERE]
+[<img width="500" height="1000" alt="favoritespage" src="https://github.com/user-attachments/assets/46b7261b-8fc5-4ba8-a33e-4a8c2eb947b3" />
+]
 
 ### 6.6 About Dialog
 
-[PUT PHOTO HERE]
+[<img width="500" height="1000" alt="aboutpage" src="https://github.com/user-attachments/assets/f50ec4a7-011e-4062-a7a4-91d279adce03" />
+]
 
 ---
 
