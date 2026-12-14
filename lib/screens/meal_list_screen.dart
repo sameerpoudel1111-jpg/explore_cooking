@@ -5,6 +5,7 @@ import '../models/meal.dart';
 import '../services/favorites_storage.dart';
 import '../services/meal_api.dart';
 import '../widgets/meal_card.dart';
+import 'meal_detail_screen.dart';
 
 class MealListScreen extends StatefulWidget {
   final Category category;
@@ -67,9 +68,9 @@ class _MealListScreenState extends State<MealListScreen> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: Text(meal.name)),
-          body: const Center(child: Text('Meal details')),
+        builder: (_) => MealDetailScreen(
+          mealId: meal.id,
+          initialMeal: meal,
         ),
       ),
     );
