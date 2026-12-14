@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home_screen.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -32,7 +34,7 @@ class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
 
   final List<Widget> _tabs = const [
-    _PlaceholderTab(title: 'Home'),
+    HomeScreen(),
     _PlaceholderTab(title: 'Search'),
     _PlaceholderTab(title: 'Favorites'),
   ];
