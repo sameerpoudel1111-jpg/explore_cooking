@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'screens/favorites_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/search_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -32,12 +34,20 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
+  int _favoritesKey = 0;
 
-  final List<Widget> _tabs = const [
-    HomeScreen(),
-    _PlaceholderTab(title: 'Search'),
-    _PlaceholderTab(title: 'Favorites'),
-  ];
+  Widget _tabForIndex(int index) {
+    switch (index) {
+      case 0:
+        return const HomeScreen();
+      case 1:
+        return const SearchScreen();
+      case 2:
+        return FavoritesScreen(key: ValueKey(_favoritesKey));
+      default:
+        return const HomeScreen();
+    }
+  }
 
   void _showAbout() {
     showDialog<void>(
@@ -68,12 +78,15 @@ class _MainShellState extends State<MainShell> {
           ),
         ],
       ),
-      body: _tabs[_selectedIndex],
+      body: _tabForIndex(_selectedIndex),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
           setState(() {
             _selectedIndex = index;
+            if (index == 2) {
+              _favoritesKey++;
+            }
           });
         },
         destinations: const [
@@ -93,22 +106,6 @@ class _MainShellState extends State<MainShell> {
             label: 'Favorites',
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _PlaceholderTab extends StatelessWidget {
-  final String title;
-
-  const _PlaceholderTab({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        '$title screen',
-        style: Theme.of(context).textTheme.headlineSmall,
       ),
     );
   }
