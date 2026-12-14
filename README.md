@@ -1,58 +1,188 @@
 # Explore Cooking
 
-## Student Information
+<p align="center">
+  <strong>A Flutter-Based Meal Discovery Application</strong>
+</p>
 
-- **Name:** Poudel saugat
-- **Student ID:** 2024691286
+<p align="center">
+  Developed as a final project for the Mobile App Design course.
+</p>
 
-## Flutter Version
+---
 
-`Flutter 3.29.3 • channel [user-branch] • unknown source`
+## 1. Student Information
 
-## How to Run
+| Field | Information |
+|---|---|
+| Student Name | Poudel saugat |
+| Student ID | 2024691286 |
+| Project Title | Explore Cooking |
+| Repository | [https://github.com/sameerpoudel1111-jpg/explore_cooking](https://github.com/sameerpoudel1111-jpg/explore_cooking) |
 
-```bash
-flutter pub get
-flutter run
-Uses http to fetch recipes and categories from TheMealDB API.
+---
 
-Uses shared_preferences to save favorite meals locally so they stay saved after restarting the app.
+## 2. Overview & Key Features
 
-Android INTERNET permission is enabled in android/app/src/main/AndroidManifest.xml.
+Explore Cooking is a Flutter mobile application for browsing meal categories and recipes from **TheMealDB REST API**.
 
-Student profile photo is stored at assets/sameer.jpeg and displayed in the app's About dialog.
+- **Browse Categories:** The app uses the `http` package to retrieve meal categories from TheMealDB.
+- **Meal List:** Selecting a category opens a list of meals in the `MealListScreen`.
+- **Meal Details:** `MealDetailScreen` shows the meal image, category, cuisine area, paired ingredients and measures, and cooking instructions.
+- **Search:** `SearchScreen` searches for meals by name through TheMealDB API.
+- **Favorite Meals:** `FavoritesStorage` uses `shared_preferences` to save and remove favorite meal IDs locally.
+- **Persistent Favorites:** Saved favorites remain available after the app is closed and restarted.
+- **Bottom Navigation:** `MainShell` provides three tabs: **Home**, **Search**, and **Favorites**.
+- **About Dialog:** The app bar information button opens an About dialog containing the student name, student ID, and `assets/sameer.jpeg` profile image.
 
-Folder Structure
-lib/models/ — Category and Meal data models (fromJson parsing including ingredients and measures).
+---
 
-lib/services/ — MealApi (TheMealDB API calls) and FavoritesStorage (shared_preferences persistence).
+## 3. Project Structure
 
-lib/widgets/ — Reusable MealCard widget.
+```text
+explore_cooking/
+|
+|-- android/
+|   `-- app/src/main/AndroidManifest.xml
+|
+|-- assets/
+|   `-- sameer.jpeg
+|
+|-- lib/
+|   |-- models/
+|   |   |-- category.dart
+|   |   `-- meal.dart
+|   |-- services/
+|   |   |-- meal_api.dart
+|   |   `-- favorites_storage.dart
+|   |-- screens/
+|   |   |-- home_screen.dart
+|   |   |-- meal_list_screen.dart
+|   |   |-- meal_detail_screen.dart
+|   |   |-- search_screen.dart
+|   |   `-- favorites_screen.dart
+|   |-- widgets/
+|   |   `-- meal_card.dart
+|   `-- main.dart
+|
+|-- pubspec.yaml
+`-- README.md
+```
 
-lib/screens/ — HomeScreen, MealListScreen, MealDetailScreen, SearchScreen, and FavoritesScreen.
+| File or Directory | Description |
+|---|---|
+| `lib/models/category.dart` | Defines the `Category` model and converts category JSON data. |
+| `lib/models/meal.dart` | Defines the `Meal` model, including the paired ingredient and measure lists. |
+| `lib/services/meal_api.dart` | Handles category, meal-list, meal-detail, and search API requests. |
+| `lib/services/favorites_storage.dart` | Stores, reads, and removes favorite meal IDs with `shared_preferences`. |
+| `lib/screens/` | Contains the Home, Meal List, Meal Detail, Search, and Favorites screens. |
+| `lib/widgets/meal_card.dart` | Defines the reusable `MealCard` used in meal lists and search results. |
+| `lib/main.dart` | Defines `MyApp`, the `MainShell` bottom navigation, and the About dialog. |
+| `assets/sameer.jpeg` | Student profile image displayed in the About dialog. |
+| `pubspec.yaml` | Defines Flutter dependencies and application assets. |
+| `android/app/src/main/AndroidManifest.xml` | Contains the Android `INTERNET` permission required for API requests. |
 
-lib/main.dart — App theme, 3-tab bottom navigation (Home, Search, Favorites), and About dialog with student details.
+---
 
-App Screenshots
-Home Screen
-<img width="1080" height="2408" alt="homepage" src="https://github.com/user-attachments/assets/673d2f59-9325-4720-9b9d-776ec5ce7d0b" />
+## 4. API and Packages
 
+The app communicates with TheMealDB using:
 
-Meal List Screen
-<img width="1080" height="2408" alt="meallistpage" src="https://github.com/user-attachments/assets/367e958d-73c6-452d-ae94-c8e2ca2da502" />
+```text
+https://www.themealdb.com/api/json/v1/1
+```
 
+| Package | Purpose |
+|---|---|
+| `http` | Sends REST API requests to TheMealDB. |
+| `shared_preferences` | Saves favorite meal IDs on the device. |
+| `flutter` | Builds the mobile user interface. |
 
-Meal Detail Screen
-<img width="1080" height="2408" alt="recipepage" src="https://github.com/user-attachments/assets/98ff5686-2810-4a9c-86c4-0f346a67178e" />
+The `MealApi` class provides methods for loading categories, filtering meals by category, retrieving meal details by ID, and searching by meal name.
 
+---
 
-Search Screen
-<img width="1080" height="2408" alt="searchpage" src="https://github.com/user-attachments/assets/aa438b2a-daac-42f3-8deb-3217c3b6d772" />
+## 5. How to Run
 
+### Requirements
 
-Favorites Screen
-<img width="1080" height="2408" alt="favoritespage" src="https://github.com/user-attachments/assets/01f92095-544b-4167-abf3-699e210a7444" />
+- Flutter SDK
+- Dart SDK
+- Android Studio or Visual Studio Code
+- Android emulator or physical Android device
+- Internet connection
 
+### Installation and Setup
 
-About / Student Info Dialog
-<img width="1080" height="2408" alt="aboutpage" src="https://github.com/user-attachments/assets/573c7f0a-29b2-4a5a-ad49-a9a7cdcc8bd2" />
+1. Make sure the student photo is available at:
+
+   ```text
+   assets/sameer.jpeg
+   ```
+
+2. Install the project dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+3. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+Place or replace `sameer.jpeg` inside the project's `assets` directory before running the app if the About dialog profile photo is not already present.
+
+---
+
+## 6. Screenshots
+
+The following placeholders can be replaced with screenshots of the completed application.
+
+### 6.1 Home Screen
+
+[PUT PHOTO HERE]
+
+### 6.2 Meal List Screen
+
+[PUT PHOTO HERE]
+
+### 6.3 Meal Detail Screen
+
+[PUT PHOTO HERE]
+
+### 6.4 Search Screen
+
+[PUT PHOTO HERE]
+
+### 6.5 Favorites Screen
+
+[PUT PHOTO HERE]
+
+### 6.6 About Dialog
+
+[PUT PHOTO HERE]
+
+---
+
+## 7. GitHub Repository
+
+| Field | Details |
+|---|---|
+| Project Name | Explore Cooking |
+| Repository | [Explore Cooking on GitHub](https://github.com/sameerpoudel1111-jpg/explore_cooking) |
+| Framework | Flutter |
+| Programming Language | Dart |
+| Data Source | TheMealDB REST API |
+
+---
+
+<p align="center">
+  <strong>Explore Cooking</strong>
+  <br>
+  Developed by Poudel saugat
+  <br>
+  Student ID: 2024691286
+  <br>
+  Mobile App Design - Final Project
+</p>
