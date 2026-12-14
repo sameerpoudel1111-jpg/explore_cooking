@@ -52,13 +52,47 @@ class _MainShellState extends State<MainShell> {
   void _showAbout() {
     showDialog<void>(
       context: context,
-      builder: (context) => const AboutDialog(
-        applicationName: 'Explore Cooking',
-        applicationVersion: '1.0',
-        children: [
-          Text(
-            'Explore Cooking helps you discover meals and recipes. '
-            'Recipe and meal information is provided by TheMealDB.',
+      builder: (context) => AlertDialog(
+        title: const Text('About Explore Cooking'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox(
+                  width: 140,
+                  height: 140,
+                  child: Image.asset(
+                    'assets/sameer.jpg',
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        alignment: Alignment.center,
+                        child: const Icon(Icons.person, size: 64),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text('Student Name: Poudel saugat'),
+              const SizedBox(height: 6),
+              const Text('Student ID: 2024691286'),
+              const SizedBox(height: 16),
+              const Text(
+                'Explore Cooking helps you discover meals and recipes. '
+                'Recipe and meal information is provided by TheMealDB.',
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
           ),
         ],
       ),
