@@ -141,7 +141,7 @@ The following placeholders can be replaced with screenshots of the completed app
 
 ### 6.1 Home Screen
 
-[<img width="250" height="2408" alt="homepage" src="https://github.com/user-attachments/assets/024010b5-6c8f-419f-b7a8-6fca073c1d85" />
+[<img width="500" height="1000" alt="homepage" src="https://github.com/user-attachments/assets/024010b5-6c8f-419f-b7a8-6fca073c1d85" />
 ]
 
 ### 6.2 Meal List Screen
